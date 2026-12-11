@@ -5,3 +5,5 @@ from . import crm_lead
 from . import contract
 from . import onboarding
 from . import res_partner
+from . import pipeline_health
+from . import activity_and_service

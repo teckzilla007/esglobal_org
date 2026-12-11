@@ -31,3 +31,4 @@ esgs_esg_crm_service_type_management,esg_crm_service_type read management,custom
 esgs_esg_port_management,esg_port read management,custom_crm_sales.model_esg_port,group_esgs_management,1,0,0,0
 esgs_esg_job_anchor_management,esg_job_anchor read management,custom_crm_sales.model_esg_job_anchor,group_esgs_management,1,0,0,0
 esgs_esg_vessel_type_management,esg_vessel_type read management,custom_crm_sales.model_esg_vessel_type,group_esgs_management,1,0,0,0
+esgs_lead_management,crm lead read management,crm.model_crm_lead,group_esgs_management,1,0,0,0

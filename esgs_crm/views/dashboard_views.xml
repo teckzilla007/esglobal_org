@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Section 12: pipeline view over open leads and opportunities -->
+    <record id="esgs_pipeline_list" model="ir.ui.view">
+        <field name="name">crm.lead.list.esgs.pipeline360</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <list string="Pipeline 360" create="0" decoration-danger="esgs_escalated" default_order="esgs_escalated desc, esgs_days_in_stage desc">
+                <field name="esgs_lead_ref" optional="show"/>
+                <field name="esgs_opp_ref" optional="show"/>
+                <field name="name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="type" optional="hide"/>
+                <field name="esgs_lead_status" optional="show" widget="badge"/>
+                <field name="stage_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="esgs_last_communication_date"/>
+                <field name="esgs_days_in_stage"/>
+                <field name="esgs_ageing_band" widget="badge" decoration-success="esgs_ageing_band == 'green'" decoration-warning="esgs_ageing_band == 'amber'" decoration-danger="esgs_ageing_band == 'red'"/>
+                <field name="esgs_sla_status" widget="badge" decoration-success="esgs_sla_status == 'on_track'" decoration-warning="esgs_sla_status == 'at_risk'" decoration-danger="esgs_sla_status == 'breached'"/>
+                <field name="esgs_latest_quote_state" optional="show"/>
+                <field name="date_deadline" string="Expected Close" decoration-danger="date_deadline and date_deadline &lt; current_date"/>
+                <field name="company_currency" column_invisible="1"/>
+                <field name="esgs_weighted_value" sum="Weighted pipeline"/>
+                <field name="probability" widget="progressbar" optional="show"/>
+                <field name="esg_service_type_id" optional="show"/>
+                <field name="esgs_primary_port_id" optional="show"/>
+                <field name="activity_ids" widget="list_activity" string="Next Action"/>
+                <field name="esgs_escalated" widget="boolean" optional="show"/>
+                <field name="esgs_winloss_reason" optional="hide"/>
+                <field name="esgs_existing_customer" optional="hide"/>
+                <field name="esg_lead_origin_id" optional="hide"/>
+                <button name="action_esgs_toggle_escalation" type="object" icon="fa-flag" title="Raise or clear the escalation flag"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esgs_pipeline_search" model="ir.ui.view">
+        <field name="name">crm.lead.search.esgs.pipeline360</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('esgs_lead_ref', 'ilike', self), ('esgs_opp_ref', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter name="mine" string="My Records" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="leads" string="Leads" domain="[('type', '=', 'lead')]"/>
+                <filter name="opps" string="Opportunities" domain="[('type', '=', 'opportunity')]"/>
+                <separator/>
+                <filter name="escalated" string="Escalated" domain="[('esgs_escalated', '=', True)]"/>
+                <filter name="at_risk" string="At Risk" domain="[('esgs_sla_status', '=', 'at_risk')]"/>
+                <filter name="breached" string="Breached" domain="[('esgs_sla_status', '=', 'breached')]"/>
+                <filter name="nurture" string="Nurture" domain="[('esgs_lead_status', '=', 'nurture')]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('probability', '&lt;', 100), ('esgs_opp_status', 'not in', ('won', 'lost', 'cancelled'))]"/>
+                <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                <filter name="group_owner" string="Owner" context="{'group_by': 'user_id'}"/>
+                <filter name="group_sla" string="SLA Status" context="{'group_by': 'esgs_sla_status'}"/>
+                <filter name="group_ageing" string="Ageing" context="{'group_by': 'esgs_ageing_band'}"/>
+                <filter name="group_service" string="Service" context="{'group_by': 'esg_service_type_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="esgs_pipeline_action" model="ir.actions.act_window">
+        <field name="name">Pipeline 360</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="esgs_pipeline_list"/>
+        <field name="search_view_id" ref="esgs_pipeline_search"/>
+        <field name="domain">[('company_id.esgs_crm_enabled', '=', True)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <!-- Section 14: account management view over live customers -->
+    <record id="esgs_account_list" model="ir.ui.view">
+        <field name="name">res.partner.list.esgs.accounts</field>
+        <field name="model">res.partner</field>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <list string="Account Dashboard" create="0" decoration-danger="esgs_escalation_manual or esgs_renewal_rag == 'red'">
+                <field name="name"/>
+                <field name="esgs_account_manager_id" widget="many2one_avatar_user"/>
+                <field name="esgs_account_tier" widget="badge"/>
+                <field name="esgs_account_status" widget="badge" decoration-success="esgs_account_status == 'active'" decoration-warning="esgs_account_status == 'at_risk'" decoration-muted="esgs_account_status in ('dormant', 'churned')"/>
+                <field name="esgs_contract_state"/>
+                <field name="esgs_days_to_renewal"/>
+                <field name="esgs_renewal_rag" widget="badge" decoration-success="esgs_renewal_rag == 'green'" decoration-warning="esgs_renewal_rag == 'amber'" decoration-danger="esgs_renewal_rag == 'red'"/>
+                <field name="esgs_health" widget="badge" decoration-success="esgs_health == 'green'" decoration-warning="esgs_health == 'amber'" decoration-danger="esgs_health == 'red'"/>
+                <field name="esgs_last_contact_date"/>
+                <field name="esgs_next_review_date" decoration-danger="esgs_review_overdue"/>
+                <field name="esgs_review_overdue" column_invisible="1"/>
+                <field name="esgs_open_expansion_count"/>
+                <field name="esgs_turnover_flag" widget="boolean"/>
+                <field name="esgs_competitor_present" widget="boolean"/>
+                <field name="esgs_escalation_manual" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esgs_account_search" model="ir.ui.view">
+        <field name="name">res.partner.search.esgs.accounts</field>
+        <field name="model">res.partner</field>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="esgs_account_manager_id"/>
+                <filter name="mine" string="My Accounts" domain="[('esgs_account_manager_id', '=', uid)]"/>
+                <separator/>
+                <filter name="renewal_red" string="Renewal under 30 days" domain="[('esgs_renewal_rag', '=', 'red')]"/>
+                <filter name="renewal_amber" string="Renewal in 30-90 days" domain="[('esgs_renewal_rag', '=', 'amber')]"/>
+                <filter name="at_risk" string="At Risk" domain="[('esgs_account_status', '=', 'at_risk')]"/>
+                <filter name="escalated" string="Escalated" domain="[('esgs_escalation_manual', '=', True)]"/>
+                <filter name="competitor" string="Competitor Present" domain="[('esgs_competitor_present', '=', True)]"/>
+                <filter name="group_manager" string="Account Manager" context="{'group_by': 'esgs_account_manager_id'}"/>
+                <filter name="group_tier" string="Tier" context="{'group_by': 'esgs_account_tier'}"/>
+                <filter name="group_status" string="Status" context="{'group_by': 'esgs_account_status'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="esgs_account_action" model="ir.actions.act_window">
+        <field name="name">Account Dashboard</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="esgs_account_list"/>
+        <field name="search_view_id" ref="esgs_account_search"/>
+        <field name="domain">[('is_company', '=', True), ('esgs_account_status', '!=', False)]</field>
+    </record>
+
+    <menuitem id="menu_esgs_pipeline360" name="Pipeline 360" parent="crm.crm_menu_report"
+              action="esgs_pipeline_action" sequence="5"
+              groups="sales_team.group_sale_salesman,esgs_crm.group_esgs_management"/>
+    <menuitem id="menu_esgs_account_dashboard" name="Account Dashboard" parent="menu_esgs_accounts"
+              action="esgs_account_action" sequence="1"
+              groups="esgs_crm.group_esgs_account_manager,sales_team.group_sale_manager,esgs_crm.group_esgs_operations,esgs_crm.group_esgs_finance,esgs_crm.group_esgs_management"/>
+
+    <!-- Section 8 -->
+    <record id="mail_activity_form_esgs" model="ir.ui.view">
+        <field name="name">mail.activity.form.esgs</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='summary']" position="after">
+                <field name="esgs_direction" invisible="res_model not in ('crm.lead', 'res.partner')"/>
+                <field name="esgs_no_response" invisible="res_model not in ('crm.lead', 'res.partner')"/>
+                <field name="esgs_next_action" invisible="res_model not in ('crm.lead', 'res.partner')"/>
+                <field name="esgs_next_action_date" invisible="res_model not in ('crm.lead', 'res.partner')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Section 7.1 -->
+    <record id="crm_lead_form_esgs_service_lines" model="ir.ui.view">
+        <field name="name">crm.lead.form.esgs.service.lines</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">125</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='esg_service_requirement_ids']/list/field[@name='quantity']" position="before">
+                <field name="esgs_pricing_basis" optional="hide"/>
+                <field name="esgs_scope_notes" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Thresholds on the company -->
+    <record id="res_company_form_esgs_thresholds" model="ir.ui.view">
+        <field name="name">res.company.form.esgs.thresholds</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="esgs_crm.res_company_form_esgs"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='esgs_crm']/group" position="inside">
+                <field name="esgs_ageing_amber_days"/>
+                <field name="esgs_ageing_red_days"/>
+                <field name="esgs_sla_risk_days"/>
+                <field name="esgs_sla_breach_days"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
