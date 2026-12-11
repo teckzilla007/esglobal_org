@@ -1,0 +1,33 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+esgs_vessel_line_salesman,opp vessel salesman,model_esgs_opportunity_vessel,sales_team.group_sale_salesman,1,1,1,1
+esgs_port_line_salesman,opp port salesman,model_esgs_opportunity_port,sales_team.group_sale_salesman,1,1,1,1
+esgs_vessel_line_mgmt,opp vessel management,model_esgs_opportunity_vessel,group_esgs_management,1,0,0,0
+esgs_port_line_mgmt,opp port management,model_esgs_opportunity_port,group_esgs_management,1,0,0,0
+esgs_vessel_line_finance,opp vessel finance,model_esgs_opportunity_vessel,group_esgs_finance,1,0,0,0
+esgs_port_line_finance,opp port finance,model_esgs_opportunity_port,group_esgs_finance,1,0,0,0
+esgs_reason_user,disq reason user,model_esgs_disqualification_reason,base.group_user,1,0,0,0
+esgs_reason_manager,disq reason manager,model_esgs_disqualification_reason,sales_team.group_sale_manager,1,1,1,1
+esgs_contract_salesman,contract salesman view,model_esgs_contract,sales_team.group_sale_salesman,1,0,0,0
+esgs_contract_account_manager,contract account manager,model_esgs_contract,group_esgs_account_manager,1,1,1,1
+esgs_contract_sales_manager,contract sales manager,model_esgs_contract,sales_team.group_sale_manager,1,1,1,1
+esgs_contract_operations,contract operations,model_esgs_contract,group_esgs_operations,1,0,0,0
+esgs_contract_finance,contract finance,model_esgs_contract,group_esgs_finance,1,1,1,1
+esgs_contract_management,contract management,model_esgs_contract,group_esgs_management,1,0,0,0
+esgs_onboarding_salesman,onboarding salesman,model_esgs_onboarding,sales_team.group_sale_salesman,1,0,0,0
+esgs_onboarding_account_manager,onboarding account manager,model_esgs_onboarding,group_esgs_account_manager,1,1,1,1
+esgs_onboarding_sales_manager,onboarding sales manager,model_esgs_onboarding,sales_team.group_sale_manager,1,1,1,1
+esgs_onboarding_operations,onboarding operations,model_esgs_onboarding,group_esgs_operations,1,1,1,0
+esgs_onboarding_finance,onboarding finance,model_esgs_onboarding,group_esgs_finance,1,1,0,0
+esgs_onboarding_management,onboarding management,model_esgs_onboarding,group_esgs_management,1,0,0,0
+esgs_esg_crm_service_type_operations,esg_crm_service_type read operations,custom_crm_sales.model_esg_crm_service_type,group_esgs_operations,1,0,0,0
+esgs_esg_port_operations,esg_port read operations,custom_crm_sales.model_esg_port,group_esgs_operations,1,0,0,0
+esgs_esg_job_anchor_operations,esg_job_anchor read operations,custom_crm_sales.model_esg_job_anchor,group_esgs_operations,1,0,0,0
+esgs_esg_vessel_type_operations,esg_vessel_type read operations,custom_crm_sales.model_esg_vessel_type,group_esgs_operations,1,0,0,0
+esgs_esg_crm_service_type_finance,esg_crm_service_type read finance,custom_crm_sales.model_esg_crm_service_type,group_esgs_finance,1,0,0,0
+esgs_esg_port_finance,esg_port read finance,custom_crm_sales.model_esg_port,group_esgs_finance,1,0,0,0
+esgs_esg_job_anchor_finance,esg_job_anchor read finance,custom_crm_sales.model_esg_job_anchor,group_esgs_finance,1,0,0,0
+esgs_esg_vessel_type_finance,esg_vessel_type read finance,custom_crm_sales.model_esg_vessel_type,group_esgs_finance,1,0,0,0
+esgs_esg_crm_service_type_management,esg_crm_service_type read management,custom_crm_sales.model_esg_crm_service_type,group_esgs_management,1,0,0,0
+esgs_esg_port_management,esg_port read management,custom_crm_sales.model_esg_port,group_esgs_management,1,0,0,0
+esgs_esg_job_anchor_management,esg_job_anchor read management,custom_crm_sales.model_esg_job_anchor,group_esgs_management,1,0,0,0
+esgs_esg_vessel_type_management,esg_vessel_type read management,custom_crm_sales.model_esg_vessel_type,group_esgs_management,1,0,0,0

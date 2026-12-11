@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_form_esgs" model="ir.ui.view">
+        <field name="name">crm.lead.form.esgs.spec</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">120</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="esgs_crm_enabled" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_esgs_qualify" type="object" string="Mark Qualified"
+                        invisible="not esgs_crm_enabled or type != 'lead' or esgs_qualification_status != 'pending'"/>
+                <button name="action_esgs_disqualify" type="object" string="Disqualify"
+                        invisible="not esgs_crm_enabled or type != 'lead' or esgs_qualification_status != 'pending'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_esgs_open_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        invisible="not esgs_crm_enabled or type != 'opportunity'">
+                    <field name="esgs_contract_count" widget="statinfo" string="Contracts"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Lead Profile" name="esgs_lead_profile" invisible="not esgs_crm_enabled">
+                    <group>
+                        <group string="Identification">
+                            <field name="esgs_lead_ref"/>
+                            <field name="esgs_lead_date"/>
+                            <field name="esgs_lead_status" readonly="type == 'opportunity'"/>
+                            <field name="esgs_next_followup_date" required="esgs_lead_status == 'nurture'"
+                                   invisible="esgs_lead_status not in ('nurture', 'contacted', 'new')"/>
+                            <field name="esgs_lead_type"/>
+                        </group>
+                        <group string="Company / Principal">
+                            <field name="esgs_company_type"/>
+                            <field name="esgs_region"/>
+                            <field name="esgs_hq_location"/>
+                            <field name="esgs_parent_company"/>
+                            <field name="esgs_existing_customer"/>
+                            <field name="esgs_prior_relationship"/>
+                            <field name="esgs_segment"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="esgs_contact_department"/>
+                            <field name="esgs_decision_role"/>
+                            <field name="esgs_preferred_channel"/>
+                        </group>
+                        <group string="Requirement">
+                            <field name="esgs_trade_route"/>
+                            <field name="esgs_calls_total"/>
+                            <field name="esgs_calls_per_month"/>
+                            <field name="esgs_current_agent"/>
+                            <field name="esgs_reason_for_change"/>
+                            <field name="esgs_contract_required"/>
+                            <field name="esgs_tender_required"/>
+                        </group>
+                        <group string="Commercial Potential">
+                            <field name="company_currency" invisible="1"/>
+                            <field name="esgs_revenue_frequency"/>
+                            <field name="esgs_contract_duration"/>
+                            <field name="esgs_annual_value"/>
+                            <field name="esgs_margin_percent"/>
+                            <field name="esgs_weighted_value"/>
+                        </group>
+                        <group string="Qualification">
+                            <field name="esgs_qualification_status" readonly="1"/>
+                            <field name="esgs_qualification_date"/>
+                            <field name="esgs_qualified_by_id"/>
+                            <field name="esgs_disqualification_reason_id" options="{'no_create': True}"
+                                   readonly="esgs_qualification_status == 'qualified'"/>
+                            <field name="esgs_disqualification_note" invisible="not esgs_disqualification_reason_id"/>
+                        </group>
+                    </group>
+                    <separator string="Qualification Notes"/>
+                    <field name="esgs_qualification_notes" nolabel="1" placeholder="Rationale supporting the decision."/>
+                </page>
+                <page string="Deal Profile" name="esgs_deal_profile" invisible="not esgs_crm_enabled or type == 'lead'">
+                    <group>
+                        <group string="Identification">
+                            <field name="esgs_opp_ref"/>
+                            <field name="esgs_opp_status"/>
+                            <field name="esgs_opp_type"/>
+                            <field name="esgs_primary_port_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Decision">
+                            <field name="esgs_competitors"/>
+                            <field name="esgs_decision_date"/>
+                            <field name="esgs_budget_confirmed"/>
+                            <field name="esgs_decision_criteria" placeholder="Price, port coverage, response time..."/>
+                        </group>
+                        <group string="Stakeholders">
+                            <field name="esgs_primary_contact_id"/>
+                            <field name="esgs_decision_maker_id"/>
+                            <field name="esgs_influencer_ids" widget="many2many_tags"/>
+                            <field name="esgs_sponsor_id"/>
+                        </group>
+                        <group string="Tender / RFQ">
+                            <field name="esgs_tender_ref" required="esgs_opp_type == 'tender'"/>
+                            <field name="esgs_tender_type"/>
+                            <field name="esgs_tender_submission_date"/>
+                            <field name="esgs_tender_result"/>
+                        </group>
+                        <group string="Outcome">
+                            <field name="esgs_winloss_reason" required="esgs_opp_status in ('won', 'lost')"/>
+                            <field name="esgs_actual_close_date" required="esgs_opp_status in ('won', 'lost')"/>
+                            <field name="esgs_next_steps"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Ports &amp; Vessels" name="esgs_ports_vessels" invisible="not esgs_crm_enabled">
+                    <separator string="Ports in scope"/>
+                    <field name="esgs_port_line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="port_id" options="{'no_create': True}"/>
+                            <field name="country_id"/>
+                            <field name="role"/>
+                            <field name="local_agent_available"/>
+                            <field name="estimated_calls" sum="Total"/>
+                        </list>
+                    </field>
+                    <separator string="Vessels in scope"/>
+                    <field name="esgs_vessel_line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="vessel_type_id" options="{'no_create': True}"/>
+                            <field name="anchor_id" options="{'no_create': True}"/>
+                            <field name="estimated_calls" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

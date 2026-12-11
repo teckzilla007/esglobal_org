@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_esgs_accounts" name="Accounts" parent="crm.crm_menu_root" sequence="8"/>
+    <menuitem id="menu_esgs_contracts" name="Contracts / Agency Appointments" parent="menu_esgs_accounts"
+              action="esgs_contract_action" sequence="10"/>
+    <menuitem id="menu_esgs_onboarding" name="Customer Onboarding" parent="menu_esgs_accounts"
+              action="esgs_onboarding_action" sequence="20"/>
+    <menuitem id="menu_esgs_disqualification_reasons" name="Disqualification Reasons" parent="crm.crm_menu_config"
+              action="esgs_disqualification_reason_action" sequence="90"/>
+</odoo>

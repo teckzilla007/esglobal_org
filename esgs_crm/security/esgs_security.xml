@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Section 15.1: the seven roles. Each implies the standard group that
+         gives it the nearest matching reach over leads and quotations. -->
+    <record id="group_esgs_sales_executive" model="res.groups">
+        <field name="name">ESGS CRM: Sales Executive / Business Development</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="group_esgs_account_manager" model="res.groups">
+        <field name="name">ESGS CRM: Account Manager</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="group_esgs_sales_manager" model="res.groups">
+        <field name="name">ESGS CRM: Commercial / Sales Manager</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+    </record>
+    <record id="group_esgs_operations" model="res.groups">
+        <field name="name">ESGS CRM: Operations / Duty Officer</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_esgs_finance" model="res.groups">
+        <field name="name">ESGS CRM: Finance / Billing</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_esgs_management" model="res.groups">
+        <field name="name">ESGS CRM: Senior Management / Director</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_esgs_admin" model="res.groups">
+        <field name="name">ESGS CRM: Administrator</field>
+        <field name="implied_ids" eval="[(4, ref('group_esgs_sales_manager'))]"/>
+    </record>
+
+    <record id="esgs_contract_company_rule" model="ir.rule">
+        <field name="name">ESGS contracts: selected companies</field>
+        <field name="model_id" ref="model_esgs_contract"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="esgs_onboarding_company_rule" model="ir.rule">
+        <field name="name">ESGS onboarding: selected companies</field>
+        <field name="model_id" ref="model_esgs_onboarding"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
