@@ -31,7 +31,9 @@ class EsgsContract(models.Model):
     signed_by_customer_id = fields.Many2one('res.partner', string='Signed By (Customer)')
     signed_by_user_id = fields.Many2one('res.users', string='Signed By (Company)')
     currency_id = fields.Many2one('res.currency', default=lambda self: self.env.company.currency_id)
-    annual_value = fields.Monetary(string='Contract Value (Annualised)', currency_field='currency_id')
+    annual_value = fields.Monetary(
+        string='Contract Value (Annualised)', currency_field='currency_id',
+        groups='sales_team.group_sale_salesman,esgs_crm.group_esgs_finance,esgs_crm.group_esgs_management')
     attachment_ids = fields.Many2many(
         'ir.attachment', 'esgs_contract_attachment_rel', 'contract_id', 'attachment_id',
         string='Signed Contract Document')

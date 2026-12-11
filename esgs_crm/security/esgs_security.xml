@@ -67,4 +67,17 @@
         <field name="groups" eval="[(4, ref('sales_team.group_sale_manager')), (4, ref('group_esgs_sales_executive')), (4, ref('group_esgs_operations')), (4, ref('group_esgs_finance')), (4, ref('group_esgs_management'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
+
+    <record id="esgs_incident_company_rule" model="ir.rule">
+        <field name="name">ESGS incidents: selected companies</field>
+        <field name="model_id" ref="model_esgs_account_incident"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- Section 15.2: Finance does not see commercial activities. -->
+    <record id="esgs_finance_no_commercial_activities" model="ir.rule">
+        <field name="name">ESGS Finance: no lead or account activities</field>
+        <field name="model_id" ref="mail.model_mail_activity"/>
+        <field name="groups" eval="[(4, ref('group_esgs_finance'))]"/>
+        <field name="domain_force">[('res_model', 'not in', ['crm.lead', 'res.partner'])]</field>
+    </record>
 </odoo>

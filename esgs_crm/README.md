@@ -53,19 +53,33 @@ the likeliest place for an install error: the activity pop-up
 list on the lead form (`esg_service_requirement_ids` / `quantity`), and the
 lead form header and button box.
 
+## Added in 19.0.1.2.0
+
+- Section 5.3: "Sales Cycle Stage" on the opportunity with the specification's
+  eight stages, beside the existing pipeline stage. Won / Lost sets the
+  opportunity status and close date.
+- Section 7 (one enquiry, several services): Deal Profile lists the service
+  lines of the deal and of its related deals together.
+- Section 14 from Odoo's own data: revenue YTD against the contract target,
+  outstanding and overdue invoices (posted customer invoices), jobs YTD
+  against a forecast, open complaints / incidents with ageing.
+- Complaints / Incidents log (CRM > Accounts).
+- Calculated health score beside the manual one. Rule is in the field's help.
+- Graph and pivot on Pipeline 360 and the Account Dashboard.
+- Contract value hidden from Operations. Finance cannot see activities on
+  leads and accounts (chatter notes are still visible to them).
+
 ## Deliberately not done (needs a decision or data that does not exist yet)
 
-- Section 5.3 stages: the existing ~40 pipeline stages are untouched. Lead
-  status and opportunity status are separate fields beside the stage.
-- Section 9: quotation revisions already exist in custom_crm_sales.
-- Section 12 and 14 are lists with filters, grouping and colour bands, not
-  graphical dashboards.
-- Section 14 rows fed by finance / operations: revenue vs target, call volume,
-  margin, SLA compliance, complaints, overdue invoices, email non-response.
-- Section 13 calculated health score (manual Green / Amber / Red for now).
-- Section 15.2: hiding pricing from Operations and hiding activity notes from
-  Finance. Senior Management gets read access to leads, untested against the
-  many custom_crm_sales models the lead form touches.
-- Spec principle 4 (no vessel-call detail on the opportunity) and one
-  opportunity carrying several services: custom_crm_sales works the other way.
+- The existing ~40 pipeline stages are untouched; the specification's stages
+  are a second field.
+- An opportunity still carries one service line's workflow; related deals
+  carry the others. Vessel and port-call detail stays on the opportunity
+  (specification principle 4 says it should not).
+- Section 14: SLA compliance rate, margin performance and the 10 / 30 minute
+  email non-response escalation. These need the operations system or mail
+  monitoring.
+- Section 15.2: hiding chatter notes from Finance; Senior Management read
+  access to leads is untested against the custom_crm_sales models the lead
+  form touches.
 - Default currency: the spec says USD; values here use the company currency.

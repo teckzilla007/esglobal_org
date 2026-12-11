@@ -32,3 +32,8 @@ esgs_esg_port_management,esg_port read management,custom_crm_sales.model_esg_por
 esgs_esg_job_anchor_management,esg_job_anchor read management,custom_crm_sales.model_esg_job_anchor,group_esgs_management,1,0,0,0
 esgs_esg_vessel_type_management,esg_vessel_type read management,custom_crm_sales.model_esg_vessel_type,group_esgs_management,1,0,0,0
 esgs_lead_management,crm lead read management,crm.model_crm_lead,group_esgs_management,1,0,0,0
+esgs_incident_salesman,incident salesman,model_esgs_account_incident,sales_team.group_sale_salesman,1,1,1,0
+esgs_incident_manager,incident manager,model_esgs_account_incident,sales_team.group_sale_manager,1,1,1,1
+esgs_incident_operations,incident operations,model_esgs_account_incident,group_esgs_operations,1,1,1,0
+esgs_incident_finance,incident finance,model_esgs_account_incident,group_esgs_finance,1,0,0,0
+esgs_incident_management,incident management,model_esgs_account_incident,group_esgs_management,1,0,0,0

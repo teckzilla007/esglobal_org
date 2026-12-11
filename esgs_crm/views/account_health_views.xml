@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esgs_incident_list" model="ir.ui.view">
+        <field name="name">esgs.account.incident.list</field>
+        <field name="model">esgs.account.incident</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'open' and age_days &gt; 14" decoration-warning="state == 'open' and age_days &gt; 7">
+                <field name="date_opened"/>
+                <field name="partner_id"/>
+                <field name="kind"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="age_days"/>
+                <field name="state" widget="badge" decoration-success="state == 'resolved'" decoration-warning="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+    <record id="esgs_incident_form" model="ir.ui.view">
+        <field name="name">esgs.account.incident.form</field>
+        <field name="model">esgs.account.incident</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_resolve" type="object" string="Mark Resolved" class="btn-primary" invisible="state != 'open'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'resolved'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="What went wrong"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="kind"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="date_opened"/>
+                            <field name="date_resolved"/>
+                            <field name="age_days"/>
+                        </group>
+                    </group>
+                    <separator string="Description"/>
+                    <field name="description" nolabel="1"/>
+                    <separator string="Resolution"/>
+                    <field name="resolution" nolabel="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="esgs_incident_search" model="ir.ui.view">
+        <field name="name">esgs.account.incident.search</field>
+        <field name="model">esgs.account.incident</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="group_account" string="Account" context="{'group_by': 'partner_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="esgs_incident_action" model="ir.actions.act_window">
+        <field name="name">Complaints / Incidents</field>
+        <field name="res_model">esgs.account.incident</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+    <menuitem id="menu_esgs_incidents" name="Complaints / Incidents" parent="menu_esgs_accounts"
+              action="esgs_incident_action" sequence="30"/>
+
+    <!-- More columns on the Account Dashboard -->
+    <record id="esgs_account_list_health" model="ir.ui.view">
+        <field name="name">res.partner.list.esgs.accounts.health</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="esgs_crm.esgs_account_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='esgs_health']" position="before">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="esgs_revenue_ytd" sum="Total" optional="show"/>
+                <field name="esgs_revenue_target" optional="hide"/>
+                <field name="esgs_revenue_variance" optional="show" decoration-danger="esgs_revenue_variance &lt; -10" decoration-success="esgs_revenue_variance &gt; 0"/>
+                <field name="esgs_jobs_ytd" optional="show"/>
+                <field name="esgs_calls_variance" optional="hide"/>
+                <field name="esgs_open_incident_count" optional="show" decoration-danger="esgs_oldest_incident_days &gt; 14"/>
+                <field name="esgs_oldest_incident_days" optional="hide"/>
+                <field name="esgs_outstanding_amount" optional="hide"/>
+                <field name="esgs_overdue_amount" optional="show" decoration-danger="esgs_overdue_amount &gt; 0"/>
+                <field name="esgs_health_calc" widget="badge" decoration-success="esgs_health_calc == 'green'" decoration-warning="esgs_health_calc == 'amber'" decoration-danger="esgs_health_calc == 'red'"/>
+                <field name="esgs_escalated" widget="boolean" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="esgs_account_action" model="ir.actions.act_window">
+        <field name="view_mode">list,graph,pivot,form</field>
+    </record>
+    <record id="esgs_pipeline_action" model="ir.actions.act_window">
+        <field name="view_mode">list,graph,pivot,form</field>
+    </record>
+    <record id="esgs_account_graph" model="ir.ui.view">
+        <field name="name">res.partner.graph.esgs.accounts</field>
+        <field name="model">res.partner</field>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <graph string="Accounts" type="bar">
+                <field name="esgs_account_manager_id"/>
+                <field name="esgs_health_calc"/>
+                <field name="esgs_revenue_ytd" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Account Profile tab: performance group and incidents button -->
+    <record id="res_partner_form_esgs_health" model="ir.ui.view">
+        <field name="name">res.partner.form.esgs.account.health</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="esgs_crm.res_partner_form_esgs"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='esgs_account_profile']/group" position="inside">
+                <group string="Performance (refreshed daily)">
+                    <field name="currency_id" invisible="1"/>
+                    <field name="esgs_health_calc"/>
+                    <field name="esgs_revenue_ytd"/>
+                    <field name="esgs_revenue_target"/>
+                    <field name="esgs_revenue_variance"/>
+                    <field name="esgs_calls_forecast"/>
+                    <field name="esgs_jobs_ytd"/>
+                    <field name="esgs_outstanding_amount"/>
+                    <field name="esgs_overdue_amount"/>
+                    <field name="esgs_open_incident_count"/>
+                    <button name="action_esgs_open_incidents" type="object" string="Complaints / Incidents" class="btn-link" colspan="2"/>
+                    <button name="action_esgs_refresh_health" type="object" string="Refresh now" class="btn-link" colspan="2"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Deal Profile: specification stage and the services across the enquiry -->
+    <record id="crm_lead_form_esgs_stage" model="ir.ui.view">
+        <field name="name">crm.lead.form.esgs.sales.stage</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="esgs_crm.crm_lead_form_esgs"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='esgs_opp_status']" position="before">
+                <field name="esgs_sales_stage"/>
+            </xpath>
+            <xpath expr="//page[@name='esgs_deal_profile']" position="inside">
+                <separator string="Services in this enquiry (this deal and related deals)"/>
+                <field name="esgs_enquiry_requirement_ids" readonly="1" nolabel="1">
+                    <list>
+                        <field name="lead_id" string="Deal"/>
+                        <field name="service_type_id"/>
+                        <field name="product_id" string="Item"/>
+                        <field name="quantity"/>
+                        <field name="esgs_pricing_basis"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="esg_price_total" sum="Total"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+    <record id="esgs_pipeline_list_stage" model="ir.ui.view">
+        <field name="name">crm.lead.list.esgs.pipeline360.stage</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="esgs_crm.esgs_pipeline_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="before">
+                <field name="esgs_sales_stage" widget="badge" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

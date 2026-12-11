@@ -7,3 +7,5 @@ from . import onboarding
 from . import res_partner
 from . import pipeline_health
 from . import activity_and_service
+from . import account_health
+from . import spec_stage
