@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esgs_port_call_pic_rule_list" model="ir.ui.view">
+        <field name="name">esgs.port.call.pic.rule.list</field>
+        <field name="model">esgs.port.call.pic.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="applies_to"/>
+                <field name="port_ids" widget="many2many_tags" invisible="applies_to != 'port'" options="{'no_create': True}"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="esgs_port_call_pic_rule_action" model="ir.actions.act_window">
+        <field name="name">PIC Rules</field>
+        <field name="res_model">esgs.port.call.pic.rule</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="res_partner_form_named_client" model="ir.ui.view">
+        <field name="name">res.partner.form.esgs.named.client</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">130</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Port Calls" name="esgs_port_calls" invisible="not is_company" groups="esgs_port_call.group_pc_user">
+                    <group>
+                        <field name="esgs_named_client"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

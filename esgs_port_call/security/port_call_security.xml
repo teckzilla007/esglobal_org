@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_pc_user" model="res.groups">
+        <field name="name">Port Calls: User</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_pc_coordinator" model="res.groups">
+        <field name="name">Port Calls: Coordinator (creates port calls)</field>
+        <field name="implied_ids" eval="[(4, ref('group_pc_user'))]"/>
+    </record>
+    <record id="group_pc_ops" model="res.groups">
+        <field name="name">Port Calls: Operations Executive</field>
+        <field name="implied_ids" eval="[(4, ref('group_pc_user'))]"/>
+    </record>
+    <record id="group_pc_pic" model="res.groups">
+        <field name="name">Port Calls: PIC - Operations</field>
+        <field name="implied_ids" eval="[(4, ref('group_pc_user'))]"/>
+    </record>
+    <record id="group_pc_da" model="res.groups">
+        <field name="name">Port Calls: DA Team</field>
+        <field name="implied_ids" eval="[(4, ref('group_pc_user'))]"/>
+    </record>
+    <record id="group_pc_management" model="res.groups">
+        <field name="name">Port Calls: Management</field>
+        <field name="implied_ids" eval="[(4, ref('group_pc_da'))]"/>
+    </record>
+
+    <record id="pc_company_rule" model="ir.rule">
+        <field name="name">Port calls: selected companies</field>
+        <field name="model_id" ref="model_esgs_port_call"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="pc_da_line_company_rule" model="ir.rule">
+        <field name="name">Port call DA lines: selected companies</field>
+        <field name="model_id" ref="model_esgs_port_call_da_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- The Agency Fee line exists only for the DA Team and Management. -->
+    <record id="pc_da_line_no_fee_rule" model="ir.rule">
+        <field name="name">Port call DA lines: PIC does not see the Agency Fee</field>
+        <field name="model_id" ref="model_esgs_port_call_da_line"/>
+        <field name="groups" eval="[(4, ref('group_pc_pic'))]"/>
+        <field name="domain_force">[('is_agency_fee', '=', False)]</field>
+    </record>
+    <record id="pc_da_line_all_rule" model="ir.rule">
+        <field name="name">Port call DA lines: DA Team sees all</field>
+        <field name="model_id" ref="model_esgs_port_call_da_line"/>
+        <field name="groups" eval="[(4, ref('group_pc_da'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

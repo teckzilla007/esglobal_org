@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_port_call_da_document">
+        <t t-set="o" t-value="doc"/>
+        <t t-call="web.external_layout">
+            <t t-set="is_da" t-value="user.has_group('esgs_port_call.group_pc_da')"/>
+            <t t-set="kind" t-value="'pda' if not is_da else ('fda' if doc.fda_state != 'none' else ('sailing' if doc.sailing_state != 'none' else 'pda'))"/>
+            <t t-set="has_fee" t-value="any(l.is_agency_fee for l in doc.da_line_ids)"/>
+            <div class="page">
+                <h2>
+                    <t t-if="kind == 'fda'">Final Disbursement Account</t>
+                    <t t-elif="kind == 'sailing'">Sailing Disbursement Account</t>
+                    <t t-else="">Proforma Disbursement Account</t>
+                    <t t-if="not has_fee"> (Draft, Agency Fee not included)</t>
+                </h2>
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>Port Call</strong></td><td><span t-field="doc.name"/></td>
+                        <td><strong>Customer</strong></td><td><span t-field="doc.partner_id"/></td></tr>
+                    <tr><td><strong>Vessel</strong></td><td><span t-field="doc.vessel_id"/></td>
+                        <td><strong>Voyage</strong></td><td><span t-field="doc.voyage"/></td></tr>
+                    <tr><td><strong>Port</strong></td><td><span t-field="doc.port_id"/></td>
+                        <td><strong>Berth</strong></td><td><span t-field="doc.berth"/></td></tr>
+                    <tr><td><strong>ETA</strong></td><td><span t-field="doc.eta"/></td>
+                        <td><strong>ETD</strong></td><td><span t-field="doc.etd"/></td></tr>
+                </table>
+                <table class="table table-sm">
+                    <thead><tr><th>Description</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="doc.da_line_ids" t-as="line">
+                            <t t-set="amount" t-value="line.fda_amount if kind == 'fda' else (line.sailing_amount if kind == 'sailing' else line.pda_amount)"/>
+                            <td><span t-field="line.name"/></td>
+                            <td class="text-end"><span t-esc="amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                        </tr>
+                    </tbody>
+                    <tfoot><tr><th>Total</th><th class="text-end"><span t-esc="sum(doc.da_line_ids.mapped('fda_amount' if kind == 'fda' else ('sailing_amount' if kind == 'sailing' else 'pda_amount')))" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></th></tr></tfoot>
+                </table>
+            </div>
+        </t>
+    </template>
+    <template id="report_port_call_da">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="esgs_port_call.report_port_call_da_document"/>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_port_call_da" model="ir.actions.report">
+        <field name="name">Disbursement Account (PDA / Sailing DA / FDA)</field>
+        <field name="model">esgs.port.call</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">esgs_port_call.report_port_call_da</field>
+        <field name="report_file">esgs_port_call.report_port_call_da</field>
+        <field name="binding_model_id" ref="model_esgs_port_call"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

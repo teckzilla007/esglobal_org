@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esgs_port_call_form" model="ir.ui.view">
+        <field name="name">esgs.port.call.form</field>
+        <field name="model">esgs.port.call</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_register" type="object" string="Register Port Call" class="btn-primary" invisible="stage != 'enquiry'"/>
+                    <button name="action_pda_to_da" type="object" string="Send Draft PDA to DA Team" class="btn-primary" invisible="stage != 'pda' or pda_state != 'draft'" groups="esgs_port_call.group_pc_pic,esgs_port_call.group_pc_da"/>
+                    <button name="action_pda_finalise" type="object" string="Finalise PDA" class="btn-primary" invisible="pda_state != 'with_da'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_pda_sent" type="object" string="PDA Sent to Customer" class="btn-primary" invisible="pda_state != 'final'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_funds_verified" type="object" string="Funds Verified" class="btn-primary" invisible="stage != 'funds'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_proceed_without_funds" type="object" string="Proceed Without Funds" invisible="stage != 'funds'" groups="esgs_port_call.group_pc_da" confirm="Let the port call proceed before funds are received?"/>
+                    <button name="action_services_complete" type="object" string="All Services Complete" class="btn-primary" invisible="stage != 'operations'" groups="esgs_port_call.group_pc_pic,esgs_port_call.group_pc_da"/>
+                    <button name="action_compile_sailing_da" type="object" string="Compile Sailing DA" class="btn-primary" invisible="stage != 'sailing_da' or sailing_state != 'none'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_sailing_sent" type="object" string="Sailing DA Sent to Customer" class="btn-primary" invisible="sailing_state != 'draft'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_compile_fda" type="object" string="Compile FDA" class="btn-primary" invisible="stage != 'invoices'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_fda_to_review" type="object" string="Send FDA for Operations Review" class="btn-primary" invisible="stage != 'fda'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_review_ok" type="object" string="Review Done, No Changes" class="btn-primary" invisible="stage != 'ops_review'" groups="esgs_port_call.group_pc_pic,esgs_port_call.group_pc_da"/>
+                    <button name="action_review_observations" type="object" string="Send Observations to DA Team" invisible="stage != 'ops_review'" groups="esgs_port_call.group_pc_pic,esgs_port_call.group_pc_da"/>
+                    <button name="action_fda_sent" type="object" string="FDA Sent to Customer" class="btn-primary" invisible="stage != 'fda_final' or fda_state != 'reviewed'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_export_epromis" type="object" string="Generate ePromis Job Card File" class="btn-primary" invisible="fda_state != 'sent' or stage == 'done'" groups="esgs_port_call.group_pc_da"/>
+                    <button name="action_assign_pic" type="object" string="Assign PIC by Rule" invisible="stage not in ('enquiry', 'pda')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="stage in ('done', 'cancelled')" groups="esgs_port_call.group_pc_da" confirm="Cancel this port call?"/>
+                    <field name="stage" widget="statusbar" statusbar_visible="enquiry,pda,funds,operations,sailing_da,invoices,fda,ops_review,fda_final,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Port Call">
+                            <field name="partner_id"/>
+                            <field name="vessel_id" options="{'no_create': True}"/>
+                            <field name="voyage"/>
+                            <field name="port_id" options="{'no_create': True}"/>
+                            <field name="berth"/>
+                            <field name="operation_id" options="{'no_create': True}"/>
+                            <field name="cargo"/>
+                        </group>
+                        <group string="Allocation and Timing">
+                            <field name="is_special_project"/>
+                            <field name="category"/>
+                            <field name="pic_id"/>
+                            <field name="coordinator_id"/>
+                            <field name="eta"/>
+                            <field name="arrived_on"/>
+                            <field name="berthed_on"/>
+                            <field name="etd"/>
+                            <field name="sailed_on"/>
+                        </group>
+                        <group string="Documents">
+                            <field name="pda_state" widget="badge"/>
+                            <field name="sailing_state" widget="badge"/>
+                            <field name="fda_state" widget="badge"/>
+                            <field name="funds_status" widget="badge"/>
+                            <field name="invoice_pending_count"/>
+                        </group>
+                        <group string="Financials" groups="esgs_port_call.group_pc_da">
+                            <field name="currency_id" options="{'no_create': True}"/>
+                            <field name="agency_fee"/>
+                            <field name="pda_total"/>
+                            <field name="sailing_total"/>
+                            <field name="fda_total"/>
+                            <field name="vendor_cost_total"/>
+                            <field name="funds_received"/>
+                            <field name="funds_balance"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enquiry" name="enquiry">
+                            <group>
+                                <group>
+                                    <field name="enquiry_subject"/>
+                                    <field name="enquiry_email_from"/>
+                                    <field name="enquiry_received_on"/>
+                                </group>
+                                <group>
+                                    <field name="order_id"/>
+                                    <field name="job_id"/>
+                                </group>
+                            </group>
+                            <field name="enquiry_body" nolabel="1" placeholder="Enquiry details"/>
+                        </page>
+                        <page string="PDA / Sailing DA / FDA" name="da" groups="esgs_port_call.group_pc_pic,esgs_port_call.group_pc_da">
+                            <field name="da_line_ids">
+                                <list editable="bottom" decoration-warning="invoice_expected and not invoice_received">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="product_id" optional="hide" options="{'no_create': True}"/>
+                                    <field name="name"/>
+                                    <field name="source"/>
+                                    <field name="is_agency_fee" groups="esgs_port_call.group_pc_da"/>
+                                    <field name="vendor_id" optional="show"/>
+                                    <field name="pda_amount" sum="PDA"/>
+                                    <field name="sailing_amount" sum="Sailing DA"/>
+                                    <field name="fda_amount" sum="FDA"/>
+                                    <field name="variance" optional="hide"/>
+                                    <field name="cost_amount" sum="Cost" optional="show"/>
+                                    <field name="invoice_expected" optional="show"/>
+                                    <field name="invoice_received" optional="show"/>
+                                    <field name="invoice_ref" optional="show"/>
+                                    <field name="invoice_date" optional="hide"/>
+                                    <field name="bill_id" optional="hide"/>
+                                    <field name="last_followup_on" optional="hide"/>
+                                    <field name="ops_checked" optional="show"/>
+                                    <field name="ops_note" optional="show"/>
+                                    <button name="action_mark_followup" type="object" icon="fa-phone" title="Record a vendor follow-up today" invisible="not invoice_expected or invoice_received"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">The PIC drafts the PDA without the Agency Fee; the DA Team adds it. Sailing DA and FDA amounts, costs and the Agency Fee line are visible to the DA Team and Management only.</div>
+                        </page>
+                        <page string="Funds" name="funds" groups="esgs_port_call.group_pc_da">
+                            <field name="fund_ids">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="date"/>
+                                    <field name="amount" sum="Received"/>
+                                    <field name="reference"/>
+                                    <field name="note"/>
+                                    <field name="recorded_by_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Operations" name="operations">
+                            <separator string="Daily activity log"/>
+                            <field name="event_ids">
+                                <list editable="top">
+                                    <field name="event_time"/>
+                                    <field name="kind"/>
+                                    <field name="name"/>
+                                    <field name="cargo_quantity" optional="show"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                            <separator string="Services rendered"/>
+                            <field name="service_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="product_id" optional="hide" options="{'no_create': True}"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" optional="show"/>
+                                    <field name="vendor_id" optional="show"/>
+                                    <field name="is_additional"/>
+                                    <field name="remarks"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reports" name="reports">
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <button name="action_generate_report" type="object" string="Arrival" context="{'report_type': 'arrival'}" class="btn-secondary"/>
+                                <button name="action_generate_report" type="object" string="Berthing" context="{'report_type': 'berthing'}" class="btn-secondary"/>
+                                <button name="action_generate_report" type="object" string="Cargo Progress" context="{'report_type': 'cargo'}" class="btn-secondary"/>
+                                <button name="action_generate_report" type="object" string="Daily 0800" context="{'report_type': 'daily_0800'}" class="btn-secondary"/>
+                                <button name="action_generate_report" type="object" string="Daily 1800" context="{'report_type': 'daily_1800'}" class="btn-secondary"/>
+                                <button name="action_generate_report" type="object" string="Client Sailing" context="{'report_type': 'sailing'}" class="btn-secondary"/>
+                            </div>
+                            <field name="report_ids">
+                                <list create="0">
+                                    <field name="create_date" string="Drafted"/>
+                                    <field name="report_type"/>
+                                    <field name="subject"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'sent'"/>
+                                    <field name="sent_by_id" optional="show"/>
+                                    <field name="sent_on" optional="show"/>
+                                    <button name="action_compose" type="object" string="Review and Send" invisible="state == 'sent'"/>
+                                    <button name="action_mark_sent" type="object" string="Mark Sent" invisible="state == 'sent'"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">Reports are drafted from the port call data and are never sent automatically.</div>
+                        </page>
+                        <page string="Operations Review" name="review" invisible="fda_state == 'none'">
+                            <field name="review_observations" placeholder="Observations and corrections for the DA Team" readonly="stage != 'ops_review'"/>
+                        </page>
+                        <page string="ePromis" name="epromis" groups="esgs_port_call.group_pc_da">
+                            <group>
+                                <field name="epromis_reference"/>
+                                <field name="epromis_exported_on"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_report_form" model="ir.ui.view">
+        <field name="name">esgs.port.call.report.form</field>
+        <field name="model">esgs.port.call.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compose" type="object" string="Review and Send" class="btn-primary" invisible="state == 'sent'"/>
+                    <button name="action_mark_sent" type="object" string="Mark Sent" invisible="state == 'sent'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="port_call_id" readonly="1"/>
+                        <field name="report_type"/>
+                        <field name="subject"/>
+                    </group>
+                    <field name="body" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_list" model="ir.ui.view">
+        <field name="name">esgs.port.call.list</field>
+        <field name="model">esgs.port.call</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="vessel_id"/>
+                <field name="voyage" optional="show"/>
+                <field name="port_id"/>
+                <field name="partner_id"/>
+                <field name="category" optional="show"/>
+                <field name="pic_id" widget="many2one_avatar_user"/>
+                <field name="eta"/>
+                <field name="sailed_on" optional="show"/>
+                <field name="pda_state" widget="badge" optional="show"/>
+                <field name="sailing_state" widget="badge" optional="hide"/>
+                <field name="fda_state" widget="badge" optional="show"/>
+                <field name="funds_status" widget="badge" decoration-success="funds_status == 'received'" decoration-warning="funds_status == 'partial'"/>
+                <field name="invoice_pending_count" optional="show"/>
+                <field name="stage" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_kanban" model="ir.ui.view">
+        <field name="name">esgs.port.call.kanban</field>
+        <field name="model">esgs.port.call</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage" group_create="false" group_delete="false" records_draggable="false">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="vessel_id"/>
+                        <field name="port_id"/>
+                        <field name="partner_id" class="text-muted"/>
+                        <footer>
+                            <field name="eta" widget="date"/>
+                            <field name="pic_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_search" model="ir.ui.view">
+        <field name="name">esgs.port.call.search</field>
+        <field name="model">esgs.port.call</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('voyage', 'ilike', self), ('vessel_id', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="port_id"/>
+                <field name="pic_id"/>
+                <filter name="mine" string="My Port Calls" domain="[('pic_id', '=', uid)]"/>
+                <filter name="open" string="Open" domain="[('stage', 'not in', ('done', 'cancelled'))]"/>
+                <filter name="funds_awaited" string="Funds Awaited" domain="[('funds_status', '=', 'awaited'), ('stage', 'not in', ('enquiry', 'pda', 'done', 'cancelled'))]"/>
+                <filter name="fda_pending" string="FDA Pending" domain="[('stage', 'in', ('invoices', 'fda', 'ops_review', 'fda_final'))]"/>
+                <filter name="group_stage" string="Stage" context="{'group_by': 'stage'}"/>
+                <filter name="group_pic" string="PIC" context="{'group_by': 'pic_id'}"/>
+                <filter name="group_port" string="Port" context="{'group_by': 'port_id'}"/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_action" model="ir.actions.act_window">
+        <field name="name">Port Calls</field>
+        <field name="res_model">esgs.port.call</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

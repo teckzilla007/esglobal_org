@@ -1,0 +1,22 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+pc_call_user,port call user,model_esgs_port_call,group_pc_user,1,1,0,0
+pc_call_coordinator,port call coordinator,model_esgs_port_call,group_pc_coordinator,1,1,1,0
+pc_call_da,port call da,model_esgs_port_call,group_pc_da,1,1,1,0
+pc_call_management,port call management,model_esgs_port_call,group_pc_management,1,1,1,1
+pc_da_line_pic,da line pic,model_esgs_port_call_da_line,group_pc_pic,1,1,1,1
+pc_da_line_da,da line da,model_esgs_port_call_da_line,group_pc_da,1,1,1,1
+pc_fund_da,fund da,model_esgs_port_call_fund,group_pc_da,1,1,1,0
+pc_fund_management,fund management,model_esgs_port_call_fund,group_pc_management,1,1,1,1
+pc_service_user,service user,model_esgs_port_call_service,group_pc_user,1,1,1,0
+pc_service_da,service da,model_esgs_port_call_service,group_pc_da,1,1,1,1
+pc_event_user,event user,model_esgs_port_call_event,group_pc_user,1,1,1,0
+pc_event_da,event da,model_esgs_port_call_event,group_pc_da,1,1,1,1
+pc_report_user,report user,model_esgs_port_call_report,group_pc_user,1,1,1,0
+pc_report_da,report da,model_esgs_port_call_report,group_pc_da,1,1,1,1
+pc_rule_user,pic rule user,model_esgs_port_call_pic_rule,group_pc_user,1,0,0,0
+pc_rule_management,pic rule management,model_esgs_port_call_pic_rule,group_pc_management,1,1,1,1
+pc_anchor_user,job anchor read pc,custom_crm_sales.model_esg_job_anchor,group_pc_user,1,0,0,0
+pc_anchor_coordinator,job anchor create pc,custom_crm_sales.model_esg_job_anchor,group_pc_coordinator,1,1,1,0
+pc_port_user,port read pc,custom_crm_sales.model_esg_port,group_pc_user,1,0,0,0
+pc_port_operation_user,port operation read pc,custom_crm_sales.model_esg_port_operation,group_pc_user,1,0,0,0
+pc_service_job_user,service job read pc,custom_crm_sales.model_esg_service_job,group_pc_user,1,0,0,0
