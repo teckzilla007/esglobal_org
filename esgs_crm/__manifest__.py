@@ -5,7 +5,7 @@
     'description': 'Implements the additive parts of "ES Global Shipping CRM Implementation - '
                    'Functional Specification" v1.0 (Zygos Solutions, Sept 2026): sections '
                    '4, 5, 6, 7.2, 7.3, 10, 11, 13 and the roles of section 15.',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'category': 'Sales/CRM',
     'author': 'Teckzilla',
     'license': 'LGPL-3',

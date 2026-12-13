@@ -135,7 +135,7 @@
     <menuitem id="menu_esgs_pipeline360" name="Pipeline 360" parent="crm.crm_menu_report"
               action="esgs_pipeline_action" sequence="5"
               groups="sales_team.group_sale_salesman,esgs_crm.group_esgs_management"/>
-    <menuitem id="menu_esgs_account_dashboard" name="Account Dashboard" parent="menu_esgs_accounts"
+    <menuitem id="menu_esgs_account_dashboard" name="Account Dashboard" parent="account.menu_finance_reports"
               action="esgs_account_action" sequence="1"
               groups="esgs_crm.group_esgs_account_manager,sales_team.group_sale_manager,esgs_crm.group_esgs_operations,esgs_crm.group_esgs_finance,esgs_crm.group_esgs_management"/>
 
