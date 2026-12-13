@@ -40,7 +40,7 @@ Install on a development build first.
 | 7.1 Scope notes and pricing basis per service | Two optional columns on the Service Required list |
 | 8 Activity direction, no response, next action and due date | Activity pop-up, on leads and accounts |
 | 12 Pipeline view: last communication, days in stage, ageing band, SLA status, escalation, weighted value | CRM > Reporting > Pipeline 360 (refreshed daily and on stage change) |
-| 14 Account view: tier, contract status, days to renewal (Green >90d, Amber 30-90d, Red <30d), health, reviews, cross-sell count, turnover and competitor flags | CRM > Accounts > Account Dashboard |
+| 14 Account view: tier, contract status, days to renewal (Green >90d, Amber 30-90d, Red <30d), health, reviews, cross-sell count, turnover and competitor flags | Accounting > Reporting > Account Dashboard |
 | 15.2 Own accounts for Account Managers | Record rules on contracts and onboarding |
 
 Ageing and no-contact thresholds are on the company's Shipping CRM tab
