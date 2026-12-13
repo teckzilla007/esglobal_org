@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Split from enquiry_prequote_views.xml: this view anchors on pages added by
+       crm_lead_views.xml and esg_catering_views.xml, so it has to load after them. -->
+  <!-- The checks gate the quotation and the BOQ is costed once the
+       requirements are signed off, so the checklist sits before the
+       Service Required and BOQ tab instead of after it. Priority 210 runs
+       after every view that adds or places either page. -->
+  <record id="crm_lead_prequote_before_boq" model="ir.ui.view">
+    <field name="name">crm.lead.prequote.before.boq</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="priority">210</field>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='esg_manpower']" position="before">
+        <xpath expr="//page[@name='esg_prequote']" position="move"/>
+      </xpath>
+      <!-- Catering runs its checks from the Catering Requirements tab. -->
+      <xpath expr="//page[@name='esg_prequote']" position="attributes">
+        <attribute name="invisible" add="esg_is_catering" separator=" or "/>
+      </xpath>
+      <!-- Catering Terms are quotation terms: after the BOQ they are priced from. -->
+      <xpath expr="//page[@name='esg_manpower']" position="after">
+        <xpath expr="//page[@name='esg_catering_terms']" position="move"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
