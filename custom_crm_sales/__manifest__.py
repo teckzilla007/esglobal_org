@@ -2,7 +2,7 @@
 # Part of custom_crm_sales. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Custom CRM Sales',
-    'version': '19.0.1.342.0',
+    'version': '19.0.1.343.0',
     'category': 'Sales/CRM',
     'summary': 'CRM Lead Capture with Service Requirements & Structured Manpower Requirements',
     'description': """
@@ -39,7 +39,6 @@ retaining native CRM stages, sales pricing, taxes and customer portal flow.
         'views/company_commercial_offer_views.xml',
         'views/service_line_views.xml',
         'views/service_catalog_views.xml',
-        'views/enquiry_prequote_views.xml',
         'security/ir.model.access.csv',
         'security/job_rules.xml',
         'data/job_linkage.xml',
@@ -71,6 +70,7 @@ retaining native CRM stages, sales pricing, taxes and customer portal flow.
         'views/esg_lead_origin_views.xml',
         'views/esg_meal_master_views.xml',
         'views/esg_catering_views.xml',
+        'views/enquiry_prequote_views.xml',
         'data/esg_menu_slot_sync.xml',
         'views/esg_menu_planner_views.xml',
         'views/esg_menu_cycle_share_views.xml',
