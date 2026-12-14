@@ -57,7 +57,7 @@
                             <field name="funds_status" widget="badge"/>
                             <field name="invoice_pending_count"/>
                         </group>
-                        <group string="Financials" groups="esgs_port_call.group_pc_da">
+                        <group string="Financials" name="financials" groups="esgs_port_call.group_pc_da">
                             <field name="currency_id" options="{'no_create': True}"/>
                             <field name="agency_fee"/>
                             <field name="pda_total"/>

@@ -34,3 +34,13 @@ Port call lifecycle for E S Global Shipping, from the client's process map
 Only compiled and XML-parsed, with a script checking that every view field and button exists in
 the Python. It has not been installed on an Odoo database. Points most likely to need a fix at install:
 the QWeb report layout, the kanban card, and the group lookup `all_user_ids`.
+
+## 19.0.1.1.0 - tariff and currency
+
+* Port Calls > Configuration > Port Tariff: one line per published charge (port, vessel type, GT band,
+  basis, fixed amount, rate, minimum, validity). Starter rates are loaded for Fujairah / Dibba and
+  Ras Al Khaimah (Saqr) from the tariffs the client sent; they cover the main marine charges only.
+* Port call: vessel type, GT, LOA, cargo quantity, days alongside; "Load Tariff Charges" drafts the PDA
+  lines, which stay editable. Not covered: Sunday / holiday surcharges, hourly tug charges, cargo
+  handling by commodity, price-on-application items.
+* Tariff currency (AED) against the document currency: daily rate or a rate entered by hand.

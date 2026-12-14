@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starter rates keyed from the tariffs the client sent (Port of Fujairah, 1 Feb 2026; RAK Ports 2027).
+     Fujairah rates are attached to Fujairah and Dibba pending the client's confirmation for Dibba.
+     noupdate: the DA Team maintains these under Port Calls > Configuration > Port Tariff. -->
+<odoo noupdate="1">
+    <record id="tariff_fuj_marine_general" model="esgs.port.tariff">
+        <field name="name">Marine charge (berthing and unberthing) - general cargo vessel</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">general</field>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">0</field><field name="rate">1.3</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 317.1</field><field name="note">100% surcharge on Sundays and public holidays</field>
+    </record>
+    <record id="tariff_fuj_marine_bulk" model="esgs.port.tariff">
+        <field name="name">Marine charge (berthing and unberthing) - bulk vessel</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">bulk</field>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">0</field><field name="rate">1.55</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 317.2</field><field name="note">100% surcharge on Sundays and public holidays</field>
+    </record>
+    <record id="tariff_fuj_marine_tanker_small" model="esgs.port.tariff">
+        <field name="name">Marine charge - tanker up to 2,000 GT, per 48 hours</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">tanker</field>
+        <field name="gt_from">0</field><field name="gt_to">2000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">4000</field><field name="rate">0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 315.4</field><field name="note">Per 48 hours or part</field>
+    </record>
+    <record id="tariff_fuj_marine_tanker" model="esgs.port.tariff">
+        <field name="name">Marine charge - tanker, per 48 hours</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">tanker</field>
+        <field name="gt_from">2001</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">0</field><field name="rate">2.0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 315.4</field><field name="note">Per 48 hours or part</field>
+    </record>
+    <record id="tariff_fuj_marine_passenger" model="esgs.port.tariff">
+        <field name="name">Marine charge - passenger vessel</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">passenger</field>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">0</field><field name="rate">1.0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 318</field>
+    </record>
+    <record id="tariff_fuj_marine_roro" model="esgs.port.tariff">
+        <field name="name">Marine charge - car carrier, ro-ro, livestock</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">roro</field>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">0</field><field name="rate">0.7</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 319</field>
+    </record>
+    <record id="tariff_fuj_wharfage_tanker" model="esgs.port.tariff">
+        <field name="name">Wharfage - hydrocarbon or liquid products</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="vessel_category">tanker</field>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_cargo_ton</field>
+        <field name="fixed_amount">0</field><field name="rate">2.5</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 315.6.1</field>
+    </record>
+    <record id="tariff_fuj_clearance" model="esgs.port.tariff">
+        <field name="name">Port clearance certificate</field><field name="sequence">30</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">425</field><field name="rate">0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 308</field>
+    </record>
+    <record id="tariff_fuj_garbage" model="esgs.port.tariff">
+        <field name="name">Garbage skip (compulsory)</field><field name="sequence">40</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_day</field>
+        <field name="fixed_amount">0</field><field name="rate">210</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">POF 1 Feb 2026, item 322</field><field name="note">Per skip per day</field>
+    </record>
+    <record id="tariff_rak_harbour" model="esgs.port.tariff">
+        <field name="name">Harbour dues (first 5 days)</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">1045.8</field><field name="rate">0.37</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Marine 1</field>
+    </record>
+    <record id="tariff_rak_harbour_extra" model="esgs.port.tariff">
+        <field name="name">Harbour dues after 5 days</field><field name="sequence">11</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt_day</field>
+        <field name="fixed_amount">0</field><field name="rate">0.16</field><field name="free_days">5</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Annex A</field>
+    </record>
+    <record id="tariff_rak_consolidated" model="esgs.port.tariff">
+        <field name="name">Consolidated marine services (towage, pilotage, pilot vessel, mooring)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">11508.0</field><field name="rate">1.45</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Marine 4</field><field name="note">Rate per GT is 1.45 for Saqr inner berths; 1.90 at Saqr berth 5 and 2.60 at Saqr deep water</field>
+    </record>
+    <record id="tariff_rak_risk" model="esgs.port.tariff">
+        <field name="name">Marine risk surcharge (fixed part)</field><field name="sequence">30</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">7500</field><field name="rate">0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Marine 2</field><field name="note">Variable part per GT is set by marine notice; 1,500 fixed at RAK Port, Al Jazeera and Al Jeer</field>
+    </record>
+    <record id="tariff_rak_vts_small" model="esgs.port.tariff">
+        <field name="name">VTS charge - vessels up to 500 GT</field><field name="sequence">40</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">499.99</field><field name="basis">fixed</field>
+        <field name="fixed_amount">233.1</field><field name="rate">0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Marine 3</field>
+    </record>
+    <record id="tariff_rak_vts" model="esgs.port.tariff">
+        <field name="name">VTS charge - vessels 500 GT and above</field><field name="sequence">40</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">500</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">409.5</field><field name="rate">0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Marine 3</field>
+    </record>
+    <record id="tariff_rak_clearance" model="esgs.port.tariff">
+        <field name="name">Port clearance</field><field name="sequence">50</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_4')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">330.75</field><field name="rate">0</field><field name="free_days">0</field>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2027-01-01</field>
+        <field name="tariff_reference">RAK Ports Tariff 2027, Annex I</field>
+    </record>
+</odoo>

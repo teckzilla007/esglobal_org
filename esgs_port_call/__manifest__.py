@@ -5,7 +5,7 @@
                'invoice tracking, controlled operations review, ePromis export',
     'description': 'Implements "ESGS Port Call Lifecycle - Cross-Functional Process Map" v1.3, '
                    'stages 1 to 10, without the DGM approval steps (left for a later release).',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Sales/CRM',
     'author': 'Teckzilla',
     'license': 'LGPL-3',
@@ -18,6 +18,8 @@
         'views/port_call_views.xml',
         'views/port_call_config_views.xml',
         'views/menus.xml',
+        'views/tariff_views.xml',
+        'data/tariff_data.xml',
     ],
     'installable': True,
     'application': False,

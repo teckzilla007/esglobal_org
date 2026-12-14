@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esgs_port_tariff_list" model="ir.ui.view">
+        <field name="name">esgs.port.tariff.list</field>
+        <field name="model">esgs.port.tariff</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="port_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="name"/>
+                <field name="vessel_category"/>
+                <field name="gt_from" optional="show"/>
+                <field name="gt_to" optional="show"/>
+                <field name="basis"/>
+                <field name="fixed_amount"/>
+                <field name="rate"/>
+                <field name="free_days" optional="hide"/>
+                <field name="minimum_amount" optional="show"/>
+                <field name="currency_id" options="{'no_create': True}"/>
+                <field name="valid_from" optional="show"/>
+                <field name="valid_to" optional="hide"/>
+                <field name="source" optional="hide"/>
+                <field name="invoice_expected" optional="hide"/>
+                <field name="tariff_reference" optional="show"/>
+                <field name="note" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="esgs_port_tariff_search" model="ir.ui.view">
+        <field name="name">esgs.port.tariff.search</field>
+        <field name="model">esgs.port.tariff</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="port_ids"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_category" string="Vessel Type" context="{'group_by': 'vessel_category'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="esgs_port_tariff_action" model="ir.actions.act_window">
+        <field name="name">Port Tariff</field>
+        <field name="res_model">esgs.port.tariff</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_pc_tariff" name="Port Tariff" parent="menu_pc_config" action="esgs_port_tariff_action" sequence="20"/>
+
+    <record id="esgs_port_call_form_tariff" model="ir.ui.view">
+        <field name="name">esgs.port.call.form.tariff</field>
+        <field name="model">esgs.port.call</field>
+        <field name="inherit_id" ref="esgs_port_call_form"/>
+        <field name="arch" type="xml">
+            <button name="action_assign_pic" position="before">
+                <button name="action_load_tariff" type="object" string="Load Tariff Charges"
+                        invisible="stage not in ('pda', 'pda_submission') or pda_state in ('final', 'sent')"
+                        groups="esgs_port_call.group_pc_pic,esgs_port_call.group_pc_da"/>
+            </button>
+            <field name="cargo" position="after">
+                <field name="vessel_category"/>
+                <field name="gross_tonnage"/>
+                <field name="loa"/>
+                <field name="cargo_quantity"/>
+                <field name="days_alongside"/>
+            </field>
+            <xpath expr="//group[@name='financials']/field[@name='currency_id']" position="after">
+                <field name="tariff_currency_id" options="{'no_create': True}"/>
+                <field name="rate_mode" invisible="currency_id == tariff_currency_id"/>
+                <field name="manual_rate" invisible="currency_id == tariff_currency_id or rate_mode != 'manual'"/>
+                <field name="exchange_rate" invisible="currency_id == tariff_currency_id"/>
+            </xpath>
+            <xpath expr="//field[@name='da_line_ids']/list/field[@name='pda_amount']" position="before">
+                <field name="tariff_currency_id" column_invisible="1"/>
+                <field name="tariff_basis" optional="show"/>
+                <field name="tariff_amount" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

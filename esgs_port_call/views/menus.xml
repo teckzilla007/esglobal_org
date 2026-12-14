@@ -2,6 +2,6 @@
 <odoo>
     <menuitem id="menu_pc_root" name="Port Calls" sequence="26" groups="esgs_port_call.group_pc_user"/>
     <menuitem id="menu_pc_calls" name="Port Calls" parent="menu_pc_root" action="esgs_port_call_action" sequence="10"/>
-    <menuitem id="menu_pc_config" name="Configuration" parent="menu_pc_root" sequence="90" groups="esgs_port_call.group_pc_management"/>
-    <menuitem id="menu_pc_pic_rules" name="PIC Rules" parent="menu_pc_config" action="esgs_port_call_pic_rule_action" sequence="10"/>
+    <menuitem id="menu_pc_config" name="Configuration" parent="menu_pc_root" sequence="90" groups="esgs_port_call.group_pc_da"/>
+    <menuitem id="menu_pc_pic_rules" name="PIC Rules" parent="menu_pc_config" action="esgs_port_call_pic_rule_action" sequence="10" groups="esgs_port_call.group_pc_management"/>
 </odoo>

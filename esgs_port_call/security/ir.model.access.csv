@@ -20,3 +20,6 @@ pc_anchor_coordinator,job anchor create pc,custom_crm_sales.model_esg_job_anchor
 pc_port_user,port read pc,custom_crm_sales.model_esg_port,group_pc_user,1,0,0,0
 pc_port_operation_user,port operation read pc,custom_crm_sales.model_esg_port_operation,group_pc_user,1,0,0,0
 pc_service_job_user,service job read pc,custom_crm_sales.model_esg_service_job,group_pc_user,1,0,0,0
+pc_tariff_user,tariff user,model_esgs_port_tariff,group_pc_user,1,0,0,0
+pc_tariff_da,tariff da,model_esgs_port_tariff,group_pc_da,1,1,1,0
+pc_tariff_management,tariff management,model_esgs_port_tariff,group_pc_management,1,1,1,1
