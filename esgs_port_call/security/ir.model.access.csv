@@ -23,3 +23,7 @@ pc_service_job_user,service job read pc,custom_crm_sales.model_esg_service_job,g
 pc_tariff_user,tariff user,model_esgs_port_tariff,group_pc_user,1,0,0,0
 pc_tariff_da,tariff da,model_esgs_port_tariff,group_pc_da,1,1,1,0
 pc_tariff_management,tariff management,model_esgs_port_tariff,group_pc_management,1,1,1,1
+pc_appr_rule_user,approval rule user,model_esgs_port_call_approval_rule,group_pc_user,1,0,0,0
+pc_appr_rule_management,approval rule management,model_esgs_port_call_approval_rule,group_pc_management,1,1,1,1
+pc_approval_user,approval user,model_esgs_port_call_approval,group_pc_user,1,0,0,0
+pc_approval_management,approval management,model_esgs_port_call_approval,group_pc_management,1,1,1,0

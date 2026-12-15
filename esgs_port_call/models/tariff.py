@@ -12,6 +12,7 @@ BASES = [
     ('per_loa_day', 'Rate per metre LOA per day'),
     ('per_cargo_ton', 'Rate per ton of cargo'),
     ('per_day', 'Rate per day'),
+    ('per_100_nt', 'Rate per 100 NT'),
 ]
 
 
@@ -38,7 +39,7 @@ class EsgsPortTariff(models.Model):
         'res.currency', required=True, default=lambda self: self.env.ref('base.AED', raise_if_not_found=False))
     valid_from = fields.Date()
     valid_to = fields.Date()
-    source = fields.Selection([('port', 'Port Tariff'), ('vendor', 'Vendor (Non-tariff)')], default='port', required=True)
+    source = fields.Selection([('port', 'Port Tariff'), ('vendor', 'Vendor (Non-tariff)'), ('internal', 'ESGS Charge')], default='port', required=True)
     invoice_expected = fields.Boolean(default=True)
     tariff_reference = fields.Char(string='Tariff Reference', help='Document and item, e.g. "POF 1 Feb 2026, item 317.2".')
     note = fields.Char()
@@ -69,6 +70,8 @@ class EsgsPortTariff(models.Model):
             amount, text = self.rate * gt * days, _('%(gt)s GT x %(days)s days x %(rate)s', gt=gt, days=days, rate=self.rate)
         elif self.basis == 'per_loa_day':
             amount, text = self.rate * loa * days, _('%(loa)s m x %(days)s days x %(rate)s', loa=loa, days=days, rate=self.rate)
+        elif self.basis == 'per_100_nt':
+            amount, text = self.rate * call.net_tonnage / 100.0, _('%(nt)s NT / 100 x %(rate)s', nt=call.net_tonnage, rate=self.rate)
         elif self.basis == 'per_cargo_ton':
             amount, text = self.rate * cargo, _('%(qty)s t x %(rate)s', qty=cargo, rate=self.rate)
         else:
@@ -83,6 +86,7 @@ class EsgsPortCall(models.Model):
 
     vessel_category = fields.Selection(VESSEL_CATEGORIES, string='Vessel Type', tracking=True)
     gross_tonnage = fields.Float(string='Gross Tonnage (GT)')
+    net_tonnage = fields.Float(string='Net Tonnage (NT)')
     loa = fields.Float(string='LOA (m)')
     cargo_quantity = fields.Float(string='Cargo Quantity (t)')
     days_alongside = fields.Float(string='Days Alongside', default=1.0)

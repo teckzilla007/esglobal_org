@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Standard PDA lines from the client's Dibba PDA format, and Khorfakkan starter rates from the
+     Sharjah Ports Authority tariff (revised February 2019) the client sent. noupdate. -->
+<odoo noupdate="1">
+    <record id="tariff_fuj_digital_fee" model="esgs.port.tariff">
+        <field name="name">Digital fee and social development fee (as per actual)</field><field name="sequence">12</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">500</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA2</field>
+    </record>
+    <record id="tariff_fuj_menas" model="esgs.port.tariff">
+        <field name="name">MENAS light dues (USD 2.00 per 100 NT)</field><field name="sequence">13</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_100_nt</field>
+        <field name="fixed_amount">0</field><field name="rate">7.3</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA3</field>
+    </record>
+    <record id="tariff_fuj_clearance_inout" model="esgs.port.tariff">
+        <field name="name">Inward and outward clearance of vessel and crew (2 x AED 250)</field><field name="sequence">14</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">500</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA4</field>
+    </record>
+    <record id="tariff_fuj_clearance_sdf" model="esgs.port.tariff">
+        <field name="name">Social development fee on port clearance</field><field name="sequence">31</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">5</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA5</field>
+    </record>
+    <record id="tariff_fuj_garbage_sdf" model="esgs.port.tariff">
+        <field name="name">Social development fee on garbage skip</field><field name="sequence">41</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">50</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA6</field>
+    </record>
+    <record id="tariff_fuj_isps" model="esgs.port.tariff">
+        <field name="name">ISPS documentation and admin / communication charges</field><field name="sequence">50</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">0</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">internal</field><field name="invoice_expected" eval="False"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA7</field><field name="note">Amount entered per port call</field>
+    </record>
+    <record id="tariff_fuj_customs" model="esgs.port.tariff">
+        <field name="name">Customs clearance per vessel</field><field name="sequence">51</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">560</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA8</field>
+    </record>
+    <record id="tariff_fuj_documentation" model="esgs.port.tariff">
+        <field name="name">Documentation charges (cargo documents, delivery order)</field><field name="sequence">52</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">0</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">internal</field><field name="invoice_expected" eval="False"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA9</field><field name="note">Amount entered per port call</field>
+    </record>
+    <record id="tariff_fuj_garbage_receipt" model="esgs.port.tariff">
+        <field name="name">Garbage delivery receipt (incl. social development fee)</field><field name="sequence">53</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">205</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, AA10</field>
+    </record>
+    <record id="tariff_fuj_tally" model="esgs.port.tariff">
+        <field name="name">Tally and supervision charges</field><field name="sequence">60</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">0</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">internal</field><field name="invoice_expected" eval="False"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, CC1</field><field name="note">Amount entered per port call</field>
+    </record>
+    <record id="tariff_fuj_bank" model="esgs.port.tariff">
+        <field name="name">Bank charges / exchange loss (if in USD)</field><field name="sequence">61</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_1'), ref('custom_crm_sales.esg_port_3')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">0</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">internal</field><field name="invoice_expected" eval="False"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2026-02-01</field>
+        <field name="tariff_reference">Client PDA format, CC2</field><field name="note">Amount entered per port call</field>
+    </record>
+    <record id="tariff_kfk_port_dues" model="esgs.port.tariff">
+        <field name="name">Port dues (up to 3 days)</field><field name="sequence">10</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt</field>
+        <field name="fixed_amount">0</field><field name="rate">0.18</field><field name="free_days">0</field><field name="minimum_amount">125</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Port dues 1</field>
+    </record>
+    <record id="tariff_kfk_port_dues_extra" model="esgs.port.tariff">
+        <field name="name">Port dues after 3 days</field><field name="sequence">11</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">0</field><field name="basis">per_gt_day</field>
+        <field name="fixed_amount">0</field><field name="rate">0.08</field><field name="free_days">3</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Port dues 1</field>
+    </record>
+    <record id="tariff_kfk_pilotage_1" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">0</field><field name="gt_to">2500</field><field name="basis">fixed</field>
+        <field name="fixed_amount">600</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 300 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_2" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">2501</field><field name="gt_to">6000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">1000</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 500 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_3" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">6001</field><field name="gt_to">12000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">1400</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 700 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_4" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">12001</field><field name="gt_to">25000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">2000</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 1000 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_5" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">25001</field><field name="gt_to">50000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">2800</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 1400 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_6" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">50001</field><field name="gt_to">80000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">4000</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 2000 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_7" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">80001</field><field name="gt_to">120000</field><field name="basis">fixed</field>
+        <field name="fixed_amount">5000</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 2500 per movement</field>
+    </record>
+    <record id="tariff_kfk_pilotage_8" model="esgs.port.tariff">
+        <field name="name">Pilotage, in and out (2 movements)</field><field name="sequence">20</field>
+        <field name="port_ids" eval="[(6, 0, [ref('custom_crm_sales.esg_port_2')])]"/><field name="company_id" eval="False"/>
+        <field name="gt_from">120001</field><field name="gt_to">0</field><field name="basis">fixed</field>
+        <field name="fixed_amount">5160</field><field name="rate">0</field><field name="free_days">0</field><field name="minimum_amount">0</field>
+        <field name="source">port</field><field name="invoice_expected" eval="True"/>
+        <field name="currency_id" ref="base.AED"/><field name="valid_from">2019-02-01</field>
+        <field name="tariff_reference">SPA Tariff Feb 2019, Pilotage 1</field><field name="note">AED 2580 per movement</field>
+    </record>
+</odoo>

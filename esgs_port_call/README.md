@@ -44,3 +44,16 @@ the QWeb report layout, the kanban card, and the group lookup `all_user_ids`.
   lines, which stay editable. Not covered: Sunday / holiday surcharges, hourly tug charges, cargo
   handling by commodity, price-on-application items.
 * Tariff currency (AED) against the document currency: daily rate or a rate entered by hand.
+
+## 19.0.1.2.0 - approvals, FDA rate and VAT, job card, client PDA lines
+
+* Approval of PDA, Sailing DA and FDA in the system. Approval Rules (Configuration) route by special
+  project / non-UAE / port, with an optional Tier 1, a Tier 2 and separate final approvers above a value
+  limit. The approver must press "Confirm Lines Reviewed" before "Approve"; who and when is recorded.
+  A document cannot be sent to the customer until it is approved. With no matching rule the submit is refused.
+* FDA rate from the bank remittance slip, FDA actuals in the tariff currency, VAT % per line, FDA totals
+  with VAT, and a draft customer tax invoice from the FDA.
+* ePromis job card as an .xlsx in the client's layout (costing and sales input with VAT, gross income).
+* Standard PDA lines from the client's Dibba PDA format; Khorfakkan starter rates (SPA tariff, Feb 2019).
+* PIC rules: additional PICs, and a Non-UAE (HUB) rule type. New groups: Approver, No Operations View.
+* Printed DA: basis of calculation, both currencies with the rate, VAT and balance on the FDA.

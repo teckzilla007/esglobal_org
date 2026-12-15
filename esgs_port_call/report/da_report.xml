@@ -6,34 +6,71 @@
             <t t-set="is_da" t-value="user.has_group('esgs_port_call.group_pc_da')"/>
             <t t-set="kind" t-value="'pda' if not is_da else ('fda' if doc.fda_state != 'none' else ('sailing' if doc.sailing_state != 'none' else 'pda'))"/>
             <t t-set="has_fee" t-value="any(l.is_agency_fee for l in doc.da_line_ids)"/>
+            <t t-set="dual" t-value="doc.currency_id != doc.tariff_currency_id"/>
+            <t t-set="amount_field" t-value="{'pda': 'pda_amount', 'sailing': 'sailing_amount', 'fda': 'fda_amount'}[kind]"/>
+            <t t-set="roe" t-value="(doc.fda_rate or doc.exchange_rate) if kind == 'fda' else doc.exchange_rate"/>
+            <t t-set="total" t-value="sum(doc.da_line_ids.mapped(amount_field))"/>
             <div class="page">
                 <h2>
                     <t t-if="kind == 'fda'">Final Disbursement Account</t>
                     <t t-elif="kind == 'sailing'">Sailing Disbursement Account</t>
-                    <t t-else="">Proforma Disbursement Account</t>
+                    <t t-else="">Estimated Proforma Disbursement Account</t>
                     <t t-if="not has_fee"> (Draft, Agency Fee not included)</t>
                 </h2>
                 <table class="table table-sm table-borderless">
                     <tr><td><strong>Port Call</strong></td><td><span t-field="doc.name"/></td>
-                        <td><strong>Customer</strong></td><td><span t-field="doc.partner_id"/></td></tr>
+                        <td><strong>Company</strong></td><td><span t-field="doc.partner_id"/></td></tr>
                     <tr><td><strong>Vessel</strong></td><td><span t-field="doc.vessel_id"/></td>
-                        <td><strong>Voyage</strong></td><td><span t-field="doc.voyage"/></td></tr>
-                    <tr><td><strong>Port</strong></td><td><span t-field="doc.port_id"/></td>
-                        <td><strong>Berth</strong></td><td><span t-field="doc.berth"/></td></tr>
-                    <tr><td><strong>ETA</strong></td><td><span t-field="doc.eta"/></td>
-                        <td><strong>ETD</strong></td><td><span t-field="doc.etd"/></td></tr>
+                        <td><strong>Port</strong></td><td><span t-field="doc.port_id"/></td></tr>
+                    <tr><td><strong>GT / NT / LOA</strong></td>
+                        <td><span t-esc="'%g / %g / %g' % (doc.gross_tonnage, doc.net_tonnage, doc.loa)"/></td>
+                        <td><strong>Operation</strong></td><td><span t-field="doc.operation_id"/></td></tr>
+                    <tr><td><strong>ETA / Arrived</strong></td><td><span t-field="doc.eta"/> <span t-field="doc.arrived_on"/></td>
+                        <td><strong>ETD / Sailed</strong></td><td><span t-field="doc.etd"/> <span t-field="doc.sailed_on"/></td></tr>
+                    <tr><td><strong>Days</strong></td><td><span t-esc="'%g' % doc.days_alongside"/></td>
+                        <td><strong>Currency</strong></td>
+                        <td><span t-field="doc.currency_id"/>
+                            <t t-if="dual"> (R.O.E. 1 <span t-field="doc.currency_id"/> = <span t-esc="'%.4f' % (roe or 0.0)"/> <span t-field="doc.tariff_currency_id"/>)</t></td></tr>
                 </table>
                 <table class="table table-sm">
-                    <thead><tr><th>Description</th><th class="text-end">Amount</th></tr></thead>
+                    <thead><tr>
+                        <th>Service item</th>
+                        <th>Basis of calculation</th>
+                        <th t-if="dual" class="text-end">Amount in <span t-field="doc.tariff_currency_id"/></th>
+                        <th class="text-end">Amount in <span t-field="doc.currency_id"/></th>
+                        <th t-if="kind == 'fda'" class="text-end">VAT %</th>
+                        <th t-if="kind == 'fda'" class="text-end">VAT</th>
+                        <th t-if="kind == 'fda'" class="text-end">Total</th>
+                    </tr></thead>
                     <tbody>
                         <tr t-foreach="doc.da_line_ids" t-as="line">
-                            <t t-set="amount" t-value="line.fda_amount if kind == 'fda' else (line.sailing_amount if kind == 'sailing' else line.pda_amount)"/>
+                            <t t-set="amount" t-value="line[amount_field]"/>
                             <td><span t-field="line.name"/></td>
+                            <td><span t-field="line.tariff_basis"/></td>
+                            <td t-if="dual" class="text-end"><span t-esc="amount * (roe or 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.tariff_currency_id}"/></td>
                             <td class="text-end"><span t-esc="amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                            <td t-if="kind == 'fda'" class="text-end"><span t-esc="'%g' % line.vat_rate"/></td>
+                            <td t-if="kind == 'fda'" class="text-end"><span t-esc="amount * line.vat_rate / 100.0" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                            <td t-if="kind == 'fda'" class="text-end"><span t-esc="amount * (1 + line.vat_rate / 100.0)" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
                         </tr>
                     </tbody>
-                    <tfoot><tr><th>Total</th><th class="text-end"><span t-esc="sum(doc.da_line_ids.mapped('fda_amount' if kind == 'fda' else ('sailing_amount' if kind == 'sailing' else 'pda_amount')))" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></th></tr></tfoot>
                 </table>
+                <div class="row justify-content-end">
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <tr><th>Total</th><td class="text-end"><span t-esc="total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td></tr>
+                            <tr t-if="dual"><th>Total in <span t-field="doc.tariff_currency_id"/></th><td class="text-end"><span t-esc="total * (roe or 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.tariff_currency_id}"/></td></tr>
+                            <t t-if="kind == 'fda'">
+                                <tr><th>VAT</th><td class="text-end"><span t-field="doc.fda_vat_total"/></td></tr>
+                                <tr><th>Total FDA value</th><td class="text-end"><span t-field="doc.fda_total_incl"/></td></tr>
+                                <tr><th>Advance PDA payment</th><td class="text-end"><span t-field="doc.funds_received"/></td></tr>
+                                <tr><th>Balance</th><td class="text-end"><span t-esc="doc.fda_total_incl - doc.funds_received" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td></tr>
+                                <tr t-if="dual"><th>Balance in <span t-field="doc.tariff_currency_id"/></th><td class="text-end"><span t-esc="(doc.fda_total_incl - doc.funds_received) * (roe or 0.0)" t-options="{'widget': 'monetary', 'display_currency': doc.tariff_currency_id}"/></td></tr>
+                            </t>
+                        </table>
+                    </div>
+                </div>
+                <p t-if="kind == 'pda'" class="small">E&amp;OE. Charges are estimated as per the port tariff; the final bill is subject to actuals. 5% VAT will be charged where applicable at actual.</p>
             </div>
         </t>
     </template>

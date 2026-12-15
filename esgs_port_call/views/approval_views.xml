@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esgs_port_call_approval_rule_list" model="ir.ui.view">
+        <field name="name">esgs.port.call.approval.rule.list</field>
+        <field name="model">esgs.port.call.approval.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="applies_to"/>
+                <field name="port_ids" widget="many2many_tags" invisible="applies_to != 'port'" options="{'no_create': True}"/>
+                <field name="tier1_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="tier2_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="amount_limit"/>
+                <field name="limit_currency_id" options="{'no_create': True}"/>
+                <field name="above_limit_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="esgs_port_call_approval_rule_action" model="ir.actions.act_window">
+        <field name="name">Approval Rules</field>
+        <field name="res_model">esgs.port.call.approval.rule</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_pc_approval_rules" name="Approval Rules" parent="menu_pc_config"
+              action="esgs_port_call_approval_rule_action" sequence="15" groups="esgs_port_call.group_pc_management"/>
+
+    <record id="esgs_port_call_pic_rule_list_co" model="ir.ui.view">
+        <field name="name">esgs.port.call.pic.rule.list.co</field>
+        <field name="model">esgs.port.call.pic.rule</field>
+        <field name="inherit_id" ref="esgs_port_call_pic_rule_list"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="co_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_form_approval" model="ir.ui.view">
+        <field name="name">esgs.port.call.form.approval</field>
+        <field name="model">esgs.port.call</field>
+        <field name="inherit_id" ref="esgs_port_call_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <button name="action_pda_finalise" position="attributes">
+                <attribute name="string">Submit PDA for Approval</attribute>
+            </button>
+            <button name="action_sailing_sent" position="attributes">
+                <attribute name="invisible">sailing_state != 'approved'</attribute>
+            </button>
+            <button name="action_sailing_sent" position="before">
+                <button name="action_sailing_submit" type="object" string="Submit Sailing DA for Approval" class="btn-primary"
+                        invisible="sailing_state != 'draft'" groups="esgs_port_call.group_pc_da"/>
+            </button>
+            <button name="action_fda_sent" position="attributes">
+                <attribute name="invisible">fda_state != 'approved'</attribute>
+            </button>
+            <button name="action_fda_sent" position="before">
+                <button name="action_fda_submit" type="object" string="Submit FDA for Approval" class="btn-primary"
+                        invisible="fda_state != 'reviewed'" groups="esgs_port_call.group_pc_da"/>
+                <button name="action_apply_fda_rate" type="object" string="Apply FDA Rate"
+                        invisible="fda_state not in ('draft', 'reviewed')" groups="esgs_port_call.group_pc_da"/>
+                <button name="action_create_fda_invoice" type="object" string="FDA Tax Invoice"
+                        invisible="fda_state not in ('approved', 'sent')" groups="esgs_port_call.group_pc_da"/>
+            </button>
+            <button name="action_register" position="before">
+                <field name="can_approve" invisible="1"/>
+                <button name="action_confirm_lines_reviewed" type="object" string="Confirm Lines Reviewed"
+                        invisible="not can_approve"/>
+                <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_approve"/>
+                <button name="action_reject" type="object" string="Reject" invisible="not can_approve"/>
+            </button>
+            <field name="pic_id" position="after">
+                <field name="co_pic_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </field>
+            <xpath expr="//group[@name='financials']" position="inside">
+                <field name="fda_rate" invisible="currency_id == tariff_currency_id"/>
+                <field name="fda_remittance_ref" invisible="currency_id == tariff_currency_id"/>
+                <field name="fda_vat_total"/>
+                <field name="fda_total_incl"/>
+                <field name="invoice_id" invisible="not invoice_id"/>
+            </xpath>
+            <xpath expr="//field[@name='da_line_ids']/list/field[@name='fda_amount']" position="before">
+                <field name="fda_tariff_amount" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='da_line_ids']/list/field[@name='fda_amount']" position="after">
+                <field name="vat_rate" optional="show"/>
+                <field name="cost_vat_rate" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='da_line_ids']/list/field[@name='ops_checked']" position="before">
+                <field name="approver_checked" optional="show"/>
+            </xpath>
+            <page name="operations" position="attributes">
+                <attribute name="groups">!esgs_port_call.group_pc_no_ops</attribute>
+            </page>
+            <page name="reports" position="attributes">
+                <attribute name="groups">!esgs_port_call.group_pc_no_ops</attribute>
+            </page>
+            <page name="review" position="after">
+                <page string="Approvals" name="approvals">
+                    <group>
+                        <field name="pending_approval_id" invisible="1"/>
+                        <field name="approval_comment" placeholder="Approver: what has to be corrected (required to reject)"/>
+                    </group>
+                    <field name="approval_ids" readonly="1">
+                        <list>
+                            <field name="requested_on"/>
+                            <field name="document"/>
+                            <field name="tier"/>
+                            <field name="approver_ids" widget="many2many_tags"/>
+                            <field name="amount"/>
+                            <field name="currency_id" optional="show"/>
+                            <field name="over_limit" optional="show"/>
+                            <field name="lines_reviewed_by_id"/>
+                            <field name="lines_reviewed_on" optional="show"/>
+                            <field name="lines_reviewed_count" optional="hide"/>
+                            <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-warning="state == 'pending'"/>
+                            <field name="decided_by_id"/>
+                            <field name="decided_on" optional="show"/>
+                            <field name="comment" optional="show"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_form_tariff_nt" model="ir.ui.view">
+        <field name="name">esgs.port.call.form.tariff.nt</field>
+        <field name="model">esgs.port.call</field>
+        <field name="inherit_id" ref="esgs_port_call_form_tariff"/>
+        <field name="arch" type="xml">
+            <field name="gross_tonnage" position="after">
+                <field name="net_tonnage"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="esgs_port_call_search_approval" model="ir.ui.view">
+        <field name="name">esgs.port.call.search.approval</field>
+        <field name="model">esgs.port.call</field>
+        <field name="inherit_id" ref="esgs_port_call_search"/>
+        <field name="arch" type="xml">
+            <filter name="mine" position="attributes">
+                <attribute name="domain">['|', ('pic_id', '=', uid), ('co_pic_ids', 'in', uid)]</attribute>
+            </filter>
+            <filter name="mine" position="after">
+                <filter name="my_approvals" string="Awaiting My Approval"
+                        domain="[('approval_ids.state', '=', 'pending'), ('approval_ids.approver_ids', 'in', uid)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
