@@ -1,9 +1,10 @@
 import base64
 import io
 
+import xlsxwriter
+
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.misc import xlsxwriter
 
 from .port_call import DA_GROUPS
 
